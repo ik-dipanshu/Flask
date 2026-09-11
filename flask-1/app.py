@@ -26,7 +26,12 @@ def form():
         
     return render_template('form.html')
 
-
+@app.route('/submit', methods=['GET', 'POST'])
+def submit():
+    if request.method == 'POST':
+        name = request.form.get('name')
+        return f'Thank you, {name}! We will contact you.'
+    return render_template('form.html')
 
 
 if __name__ == '__main__':
