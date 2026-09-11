@@ -33,6 +33,30 @@ def submit():
         return f'Thank you, {name}! We will contact you.'
     return render_template('form.html')
 
+#variable rule
+@app.route('/index/<int:score>')
+def result(score):
+    res = ""
+    if score > 90:
+        res = "PASS"
+    else:
+        res = "FAIL"
+    return render_template('result.html', result=res)
+
+@app.route('/succesresult/<int:score>')
+def succesresult(score):
+    res = ""
+    if score > 90:
+        res = "PASS"
+    else:
+        res = "FAIL"
+    exp ={'score': score, 'result': res}
+    
+    return render_template('succesresult.html', result=exp)
+    
+
+
+
 
 if __name__ == '__main__':
     app.run(debug=True) 
